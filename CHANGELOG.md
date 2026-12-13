@@ -20,12 +20,9 @@ is left out of that text like any other subsection.
 
 ### Internal
 
-- Issues labelled `deferred` are exempt from the stale bot
-  ([#262](https://github.com/eizedev/AirConnect-Synology/issues/262),
-  [#263](https://github.com/eizedev/AirConnect-Synology/issues/263),
-  [#266](https://github.com/eizedev/AirConnect-Synology/issues/266)). These are known
-  defects parked on purpose, and the bot would otherwise close them 5 days after marking
-  them stale.
+- The stale bot only closes issues labelled `needs-info`, that is issues waiting on the
+  reporter. It had closed tracked work and parked defects, including
+  [#284](https://github.com/eizedev/AirConnect-Synology/issues/284), which is reopened.
 
 ## [1.12.4-20261017] - 2026-10-17
 
