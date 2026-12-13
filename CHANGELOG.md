@@ -21,7 +21,8 @@ is left out of that text like any other subsection.
 ### Changed
 
 - **AirConnect 1.12.5: aircast now remembers a volume change made on the Chromecast device
-  itself.** The other upstream changes are listed in the
+  itself.** airupnp now also ends the AirPlay stream when a UPnP speaker unexpectedly
+  reports that it has no media. More changes are listed in the
   [upstream CHANGELOG](https://github.com/philippe44/AirConnect/blob/master/CHANGELOG).
 
 ### Known issues
