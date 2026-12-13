@@ -26,4 +26,5 @@ jobs:
           stale-pr-label: "no-pr-activity"
           days-before-stale: 30
           days-before-close: 5
+          days-before-pr-stale: 45
           days-before-pr-close: -1
