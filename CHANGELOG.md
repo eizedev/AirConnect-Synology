@@ -20,17 +20,16 @@ is left out of that text like any other subsection.
 
 ### Changed
 
-- **AirConnect 1.12.5: aircast keeps the volume you set for a Chromecast device again.**
-  Upstream also fixes resizing of the log file and failures of the `-i` and `-x` options;
-  the full list is in the
+- **AirConnect 1.12.5: aircast now remembers a volume change made on the Chromecast device
+  itself.** The other upstream changes are listed in the
   [upstream CHANGELOG](https://github.com/philippe44/AirConnect/blob/master/CHANGELOG).
 
 ### Known issues
 
-- **On a NAS, aircast still removes a Chromecast device that stops announcing itself,
-  even when the device answers ping.** AirConnect 1.12.5 can ping without root, but DSM
-  allows that for no user by default (`net.ipv4.ping_group_range` is `1 0`), and the
-  package runs as its own user.
+- **On DSM 7, aircast removes a Chromecast device that stops announcing itself, even when
+  the device answers ping.** AirConnect 1.12.5 can ping without root, but DSM does not allow
+  that for any user by default (`net.ipv4.ping_group_range` is `1 0`, measured on DSM
+  7.4.1), and the package runs as its own user. This is not new in 1.12.5.
 
 ### Internal
 
