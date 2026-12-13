@@ -20,17 +20,23 @@ is left out of that text like any other subsection.
 
 ### Changed
 
-- **AirConnect 1.12.5: aircast now remembers a volume change made on the Chromecast device
-  itself.** airupnp now also ends the AirPlay stream when a UPnP speaker unexpectedly
-  reports that it has no media. More changes are listed in the
-  [upstream CHANGELOG](https://github.com/philippe44/AirConnect/blob/master/CHANGELOG).
+- **airupnp now stops the AirPlay stream when a UPnP speaker unexpectedly reports that it
+  has no media.** This comes with AirConnect 1.12.5.
+
+### Fixed
+
+- **aircast now remembers a volume change made on the Chromecast device itself.** This
+  comes with AirConnect 1.12.5. Smaller changes are in the
+  [upstream CHANGELOG](https://github.com/philippe44/AirConnect/blob/master/CHANGELOG) and
+  its commit history.
 
 ### Known issues
 
-- **On DSM 7, aircast removes a Chromecast device that stops announcing itself, even when
-  the device answers ping.** AirConnect 1.12.5 can ping without root, but DSM does not allow
-  that for any user by default (`net.ipv4.ping_group_range` is `1 0`, measured on DSM
-  7.4.1), and the package runs as its own user. This is not new in 1.12.5.
+- **On DSM 7, a Chromecast device that briefly stops announcing itself on the network
+  disappears from the AirPlay list until it announces itself again.** aircast has a ping
+  check that should keep such a device, but it cannot run as the package user: DSM does not
+  allow ping without root for any user by default (`net.ipv4.ping_group_range` is `1 0`,
+  measured on a DS923+ with DSM 7.4.1). This is not new in 1.12.5.
 
 ### Internal
 
