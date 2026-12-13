@@ -18,6 +18,8 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+## [1.12.5-20261213] - 2026-12-13
+
 **Bundled AirConnect 1.12.5.** The changes below come from it; smaller ones are in the
 [upstream CHANGELOG](https://github.com/philippe44/AirConnect/blob/master/CHANGELOG) and its
 commit history.
