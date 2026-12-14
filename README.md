@@ -22,16 +22,14 @@ Package Center. One package covers both device families; you don't need to pick.
 **[Documentation](https://airconnect-synology.eize.dev/)**: which package you need,
 installation, configuration, troubleshooting.
 
-Want Spotify rather than AirPlay? [SpotConnect-Synology](https://github.com/eizedev/SpotConnect-Synology),
-the sibling package, makes the same speakers appear in the Spotify app as Spotify Connect
-devices. The two run side by side:
-[AirPlay or Spotify?](https://airconnect-synology.eize.dev/#airplay-or-spotify)
+Want Spotify rather than AirPlay? See [AirPlay or Spotify?](https://airconnect-synology.eize.dev/#airplay-or-spotify)
+for the sibling package [SpotConnect-Synology](https://github.com/eizedev/SpotConnect-Synology).
 
 ## Quick start
 
 1. Download the `AirConnect-dsm7-<architecture>-<version>.spk` for your device from the
    [latest release](https://github.com/eizedev/AirConnect-Synology/releases/latest)
-   (most recent Intel/AMD NAS: `x86_64`; Synology Router: `srm-arm` or `srm-aarch64`). See
+   (most recent Intel/AMD NAS: `x86_64`; Synology Router: `srm-arm`, RT6600ax: `srm-aarch64`). See
    [Which package do I need?](https://airconnect-synology.eize.dev/installation/#which-package-do-i-need)
 2. Open **Package Center**, click **Manual Install** and upload the `.spk` file.
 3. Finish the wizard. Your Sonos/UPnP and Chromecast devices appear as AirPlay targets

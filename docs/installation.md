@@ -1,5 +1,11 @@
 # Installation
 
+Before you start: AirConnect needs DSM 7.0-40000 or later on a NAS, or SRM 1.3 or later on a
+Synology Router ([older DSM 5/6 devices](architectures.md#older-dsm-56-devices) have a
+separate package line). Your speakers must be on the same network as the Synology device,
+and that network must pass multicast (see
+[Multicast and IGMP](troubleshooting.md#multicast-and-igmp-snoopingproxy)).
+
 ## Which package do I need?
 
 Almost everyone wants the **DSM 7** line:

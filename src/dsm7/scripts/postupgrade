@@ -103,7 +103,7 @@ if [ -f "${AIRCONNECT_CONFIG}" ]; then
     # synoshare, which needs root - DSM 7 refuses to even install a
     # package whose privilege config lets any script run as root
     # (confirmed on real hardware), so that part isn't automatable here;
-    # see "Shared folder and logs" on the docs website for the manual SSH command if wanted.
+    # see "Shared folder and logs" on the docs website (helpurl in INFO) for the manual SSH command if wanted.
     if [ "${NEW_SHARED_FOLDER_LINKS_ENABLED}" = "0" ]; then
         AIRCONNECT_DESTINATION="${SYNOPKG_PKGDEST_VOL}/airconnect"
         if [ -d "${AIRCONNECT_DESTINATION}" ]; then
@@ -125,7 +125,7 @@ if [ -f "${AIRCONNECT_CONFIG}" ]; then
                 esac
             done
             if [ -z "${SHARE_REAL_CONTENTS}" ]; then
-                echo "[$(date +'%T')] Symlinks removed - the (now empty, unused) \"airconnect\" shared folder itself stays registered; see \"Shared folder and logs\" in the package documentation for how to remove it manually if wanted." >>"${LOG}"
+                echo "[$(date +'%T')] Symlinks removed - the (now empty, unused) \"airconnect\" shared folder itself stays registered; see \"Shared folder and logs\" on the help page linked in Package Center for how to remove it manually if wanted." >>"${LOG}"
             else
                 echo "[$(date +'%T')] Shared folder \"airconnect\" still has content after removing this package's own symlinks - leaving it in place (contents: ${SHARE_REAL_CONTENTS})" >>"${LOG}"
                 echo "The \"airconnect\" shared folder was kept because it still contains: ${SHARE_REAL_CONTENTS}(this package's own config/log links were removed)" >>"${SYNOPKG_TEMP_LOGFILE}"

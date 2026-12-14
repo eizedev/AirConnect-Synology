@@ -1,5 +1,17 @@
 # Troubleshooting
 
+## Known limitations
+
+- Whether very old hardware can run the current package isn't predictable from the
+  model alone, and there's no automated compatibility check at install time yet - see
+  ["FATAL: kernel too old"](#fatal-kernel-too-old-crashes-immediately-on-old-hardware).
+- The `airconnect` shared folder can't be removed by the package itself (a deliberate
+  Synology restriction) - see [The airconnect shared folder](shared-folder.md#the-airconnect-shared-folder).
+- The legacy DSM 5/6 package line is frozen at AirConnect `0.2.50.5` and only receives
+  packaging-level fixes, not upstream feature updates.
+- SRM (Synology Router) support is confirmed on one router model
+  (RT2600ac) - not independently verified across every router model and SRM version.
+
 ## Package won't install, update, or start
 
 If you get an error installing, updating, or starting AirConnect-Synology, uninstall the
@@ -19,8 +31,8 @@ If a normal uninstall doesn't work either, clean up manually via SSH as root:
 rm -rf /var/packages/AirConnect
 
 # Deregister the shared folder (only works on the legacy DSM 5/6 line - DSM 7
-# doesn't allow packages, or their scripts, to do this; see "Shared folder and logs"
-# on the website for why)
+# doesn't allow packages, or their scripts, to do this; see "Shared folder and logs" on
+# this website for why)
 synoshare --del TRUE airconnect
 
 # Remove the package's dedicated users/group
@@ -139,15 +151,3 @@ Change `AIRCAST_LOGLEVEL`/`AIRUPNP_LOGLEVEL` from `all=info` to `all=debug` in
 
 Change the `-d all=info` parameter in `scripts/start-stop-status` to `-d all=debug`,
 rebuild the package (see [Building from source](development/build.md)), and reinstall it.
-
-## Known limitations
-
-- Whether very old hardware can run the current package isn't predictable from the
-  model alone, and there's no automated compatibility check at install time yet - see
-  ["FATAL: kernel too old"](#fatal-kernel-too-old-crashes-immediately-on-old-hardware).
-- The `airconnect` shared folder can't be removed by the package itself (a deliberate
-  Synology restriction) - see [The airconnect shared folder](shared-folder.md#the-airconnect-shared-folder).
-- The legacy DSM 5/6 package line is frozen at AirConnect `0.2.50.5` and only receives
-  packaging-level fixes, not upstream feature updates.
-- SRM (Synology Router) support is confirmed on one router model
-  (RT2600ac) - not independently verified across every router model and SRM version.

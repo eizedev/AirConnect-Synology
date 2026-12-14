@@ -26,6 +26,8 @@ echo "$(date +%Y-%m-%d" "%H:%M:%S)] #### Build complete, you can find the packag
 ls -1 dist/*.spk
 
 echo
+# The docs website address lives in INFO (helpurl)
+HELP_URL=$(sed -n 's/^helpurl="\(.*\)"$/\1/p' INFO)
 echo "To install one on a Synology device from the command line, pick the package"
-echo "matching your model (see Architectures on the docs website):"
+echo "matching your model (see ${HELP_URL}architectures/):"
 echo "  sudo synopkg install <one of the files above>"
