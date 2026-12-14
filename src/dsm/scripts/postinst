@@ -76,16 +76,16 @@ if [ "$SYNOPKG_PKG_STATUS" = "INSTALL" ]; then
     echo "SYNO_IP=\"${pkgwizard_ip}\"" >>"${AIRCONNECT_CONFIG}"
 
     # Off by default: linking config/log files into the "airconnect" shared
-    # folder requires the user to also enable SMB symlink-following
-    # device-wide, which is a real security tradeoff beyond this one
-    # package - see the wizard step and "Shared folder and logs" on the docs website (helpurl in INFO). conf/resource's data-share
-    # creates the (empty) shared folder unconditionally regardless of this
-    # choice - Synology has no supported way to make that conditional - so
-    # if the user didn't opt in, deregister it again here (fresh install
-    # only, guaranteed nothing has been placed in it yet). Uses synoshare,
-    # the same command already documented as the manual cleanup step under
-    # Troubleshooting on the docs website (helpurl in INFO), so this is known-working for this
-    # exact share name, not a guess.
+    # folder requires the user to also enable SMB symlink-following device-wide,
+    # which is a real security tradeoff beyond this one package - see the wizard
+    # step and "Shared folder and logs" on the docs website (helpurl in INFO).
+    # conf/resource's data-share creates the (empty) shared folder
+    # unconditionally regardless of this choice - Synology has no supported way
+    # to make that conditional - so if the user didn't opt in, deregister it
+    # again here (fresh install only, guaranteed nothing has been placed in it
+    # yet). Uses synoshare, the same command already documented as the manual
+    # cleanup step under Troubleshooting on the docs website (helpurl in INFO),
+    # so this is known-working for this exact share name, not a guess.
     # shellcheck disable=SC2154
     if [ "${pkgwizard_create_shared_folder}" = "true" ]; then
         echo "[$(date +'%T')] Setting AIRCONNECT_SHARED_FOLDER_LINKS_ENABLED=1 in \"${AIRCONNECT_CONFIG}\" (opted in via wizard)" >>"$LOG"

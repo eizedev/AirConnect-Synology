@@ -21,8 +21,7 @@ is left out of that text like any other subsection.
 ### Changed
 
 - **The help link in Package Center now opens the new documentation website at
-  airconnect-synology.eize.dev.** The old address redirects there, so packages already
-  installed keep a working link.
+  airconnect-synology.eize.dev.**
 
 ### Internal
 

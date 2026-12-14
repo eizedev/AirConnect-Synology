@@ -11,7 +11,8 @@ permissions:
 
 concurrency:
   group: docs-${{ github.ref }}
-  cancel-in-progress: true
+  # a deploy from master finishes; a pull request build is replaced by the next push
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
