@@ -2,3 +2,10 @@
 .hero::before {
   background-image: url("icon.png");
 }
+
+/* The name is longer than the design's 3.4rem heading fits on a phone. */
+@media screen and (max-width: 30em) {
+  .md-typeset .hero h1 {
+    font-size: 2.2rem;
+  }
+}
