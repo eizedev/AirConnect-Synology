@@ -18,6 +18,18 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+### Changed
+
+- **The help link in Package Center now opens the new documentation website at
+  airconnect-synology.eize.dev.** The old address redirects there, so packages already
+  installed keep a working link.
+
+### Internal
+
+- The documentation moved from the README and `doc/` to a website built with Zensical
+  from `docs/` and published on GitHub Pages; the README is now a short introduction with
+  a quick start. The Jekyll page built from the README (`_config.yml`) is gone.
+
 ## [1.12.5-20261213] - 2026-12-13
 
 **Bundled AirConnect 1.12.5.** The changes below come from it; smaller ones are in the

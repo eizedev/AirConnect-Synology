@@ -1,8 +1,8 @@
 # Architecture reference
 
 Full package-naming and Synology-platform-code matrix. If you just want the short
-version, see [Which package do I need?](../README.md#which-package-do-i-need) in the
-main README - this page is for edge cases and reference lookups.
+version, see [Which package do I need?](installation.md#which-package-do-i-need) -
+this page is for edge cases and reference lookups.
 
 ## Finding your platform code
 
@@ -117,6 +117,6 @@ release, or a newer date-suffixed rebuild if one exists on the
 > "**Any publisher**". Change it back to "Synology Inc." afterward for security.
 
 If your device is old enough that even this frozen line won't run (see
-[Troubleshooting](TROUBLESHOOTING.md) for the "kernel too old" symptom), there currently
+[Troubleshooting](troubleshooting.md) for the "kernel too old" symptom), there currently
 isn't a newer fallback - open an [issue](https://github.com/eizedev/AirConnect-Synology/issues)
 with your device model and DSM version.

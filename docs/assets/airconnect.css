@@ -1,0 +1,4 @@
+/* Until eizedev/brand has an AirConnect icon.svg, the hero shows the package icon. */
+.hero::before {
+  background-image: url("icon.png");
+}

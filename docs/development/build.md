@@ -16,7 +16,7 @@ you're changing the packaging scripts themselves.
 ## 1. Download the pinned AirConnect binaries
 
 Which upstream release this package wraps is pinned in
-[`upstream.json`](../upstream.json): `tag` is the release the files come from, `version`
+[`upstream.json`](https://github.com/eizedev/AirConnect-Synology/blob/master/upstream.json): `tag` is the release the files come from, `version`
 is the version the package is named after, and `sha256` is the checksum CI verifies the
 download against. The build reads that file, so there is nothing to set.
 
@@ -107,11 +107,11 @@ looking for a file that was never going to exist. Adding or removing an
 architecture means editing the Makefile and nothing else - `build.sh` and
 `release.yml` pick it up automatically. You'll still want to update this
 file's `ARCH=` list below and
-[doc/ARCHITECTURES.md](ARCHITECTURES.md#architecture-groups-dsm-7) by hand,
+[Architectures](../architectures.md#architecture-groups-dsm-7) by hand,
 since those are prose for humans, not something a script parses.
 
 ## The legacy DSM 5/6 package
 
 `src/dsm` builds the same way, but is a frozen package line - see
-[Older DSM 5/6 devices](ARCHITECTURES.md#older-dsm-56-devices) for why, and use
+[Older DSM 5/6 devices](../architectures.md#older-dsm-56-devices) for why, and use
 `ARCH=x86-64` (hyphen, not underscore) there instead of `x86_64`.

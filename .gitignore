@@ -12,3 +12,7 @@ CLAUDE.local.md
 AGENTS.md
 .claude/*
 !.claude/settings.json
+
+# Documentation website: the design is copied in by the build, the site is built output
+docs/assets/site.css
+site/

@@ -27,5 +27,5 @@ ls -1 dist/*.spk
 
 echo
 echo "To install one on a Synology device from the command line, pick the package"
-echo "matching your model (see doc/ARCHITECTURES.md):"
+echo "matching your model (see Architectures on the docs website):"
 echo "  sudo synopkg install <one of the files above>"
