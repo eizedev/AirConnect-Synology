@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://airconnect-synology.eize.dev/sitemap.xml

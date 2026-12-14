@@ -1,5 +1,17 @@
 # Troubleshooting
 
+## Known limitations
+
+- Whether very old hardware can run the current package isn't predictable from the
+  model alone, and there's no automated compatibility check at install time yet - see
+  ["FATAL: kernel too old"](#fatal-kernel-too-old-crashes-immediately-on-old-hardware).
+- The `airconnect` shared folder can't be removed by the package itself (a deliberate
+  Synology restriction) - see [The airconnect shared folder](shared-folder.md#the-airconnect-shared-folder).
+- The legacy DSM 5/6 package line is frozen at AirConnect `0.2.50.5` and only receives
+  packaging-level fixes, not upstream feature updates.
+- SRM (Synology Router) support is confirmed on one router model
+  (RT2600ac) - not independently verified across every router model and SRM version.
+
 ## Package won't install, update, or start
 
 If you get an error installing, updating, or starting AirConnect-Synology, uninstall the
@@ -9,7 +21,7 @@ new one fresh.
 Uninstalling removes the old scripts, references, and configuration. Unless you checked
 **"Delete the contents..."** during uninstall, `airconnect.conf` and the log are backed
 up into the `airconnect` shared folder first - see
-[Editing files from your PC](../README.md#editing-files-from-your-pc). This alone
+[Editing files from your PC](shared-folder.md#editing-files-from-your-pc). This alone
 sometimes clears up the problem.
 
 If a normal uninstall doesn't work either, clean up manually via SSH as root:
@@ -19,8 +31,8 @@ If a normal uninstall doesn't work either, clean up manually via SSH as root:
 rm -rf /var/packages/AirConnect
 
 # Deregister the shared folder (only works on the legacy DSM 5/6 line - DSM 7
-# doesn't allow packages, or their scripts, to do this; see the README's shared-folder
-# section for why)
+# doesn't allow packages, or their scripts, to do this; see "Shared folder and logs" on
+# this website for why)
 synoshare --del TRUE airconnect
 
 # Remove the package's dedicated users/group
@@ -30,9 +42,9 @@ synogroup --del airconnect
 ```
 
 Then install the new package again - see
-[Which package do I need?](../README.md#which-package-do-i-need).
+[Which package do I need?](installation.md#which-package-do-i-need).
 
-## "FATAL: kernel too old" / crashes immediately on old hardware
+## "FATAL: kernel too old": crashes immediately on old hardware
 
 This is a real, developer-confirmed failure mode on some older Synology devices,
 documented in detail in
@@ -54,7 +66,7 @@ If you hit this:
    `/lib/libc.so.6` on 32-bit devices).
 2. Compare against [issue #63](https://github.com/eizedev/AirConnect-Synology/issues/63)
    for what's already known to fail/work at specific versions.
-3. If the current package doesn't run, the [legacy DSM 5/6 line](ARCHITECTURES.md#older-dsm-56-devices)
+3. If the current package doesn't run, the [legacy DSM 5/6 line](architectures.md#older-dsm-56-devices)
    (pinned to an older AirConnect build with a lower minimum kernel/glibc requirement)
    may still work on your device - it's a separate, frozen package, install side-by-side
    or instead.
@@ -94,7 +106,7 @@ could switch it off without anyone choosing that.
 
 Open an [issue](https://github.com/eizedev/AirConnect-Synology/issues) if you're stuck.
 Please include: your Synology device model, which package you downloaded, and both
-logfiles (see [Logs](../README.md#logs) in the main README) or the relevant excerpts.
+logfiles (see [Logs](shared-folder.md#logs)) or the relevant excerpts.
 
 If `airupnp`/`aircast` are running with nothing unusual in the log, but playback itself
 still doesn't behave as expected, that's more likely an AirConnect-the-program issue
@@ -133,9 +145,9 @@ More background in the official AirConnect repository:
 ### DSM 7
 
 Change `AIRCAST_LOGLEVEL`/`AIRUPNP_LOGLEVEL` from `all=info` to `all=debug` in
-[airconnect.conf](CONFIG.md#airconnectconf), then restart the package.
+[airconnect.conf](configuration.md#airconnectconf), then restart the package.
 
 ### DSM 5 and 6
 
 Change the `-d all=info` parameter in `scripts/start-stop-status` to `-d all=debug`,
-rebuild the package (see [Building from source](BUILD.md)), and reinstall it.
+rebuild the package (see [Building from source](development/build.md)), and reinstall it.

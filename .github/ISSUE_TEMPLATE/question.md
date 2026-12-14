@@ -12,10 +12,9 @@ A clear description of your goal - what you're trying to set up or achieve.
 
 ## What have you already checked?
 
-Have you looked at the [README](https://github.com/eizedev/AirConnect-Synology#readme)
-(especially [Which package do I need?](https://github.com/eizedev/AirConnect-Synology#which-package-do-i-need)
-and [Troubleshooting](https://github.com/eizedev/AirConnect-Synology#troubleshooting)),
-or the detailed docs in [doc/](https://github.com/eizedev/AirConnect-Synology/tree/master/doc)?
+Have you looked at the [documentation](https://airconnect-synology.eize.dev/)
+(especially [Which package do I need?](https://airconnect-synology.eize.dev/installation/#which-package-do-i-need)
+and [Troubleshooting](https://airconnect-synology.eize.dev/troubleshooting/))?
 
 ## Your setup (if relevant)
 

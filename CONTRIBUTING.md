@@ -13,11 +13,11 @@ packaging scripts (`scripts/`), the install/upgrade/uninstall wizards
 
 ## Building and testing locally
 
-See [doc/BUILD.md](doc/BUILD.md) for the build steps, and [tests/README.md](tests/README.md)
+See [Building from source](docs/development/build.md) for the build steps, and [tests/README.md](tests/README.md)
 for what the automated checks (`validate_spk.sh`, `validate_elf.py`) actually verify and
 why each one exists.
 
-[doc/CONVENTIONS.md](doc/CONVENTIONS.md) describes how this repository is laid out and
+[Packaging conventions](docs/development/conventions.md) describes how this repository is laid out and
 why - versioning, upstream pinning, changelog structure, the checks - and which of that
 is deliberately kept the same as in the sibling project
 [SpotConnect-Synology](https://github.com/eizedev/SpotConnect-Synology).
@@ -39,7 +39,7 @@ since it makes `CHANGELOG.md` and release notes easier to write accurately.
 - Keep PRs scoped to one change - easier to review, easier to revert if something's
   wrong.
 - Mention what you tested and how (a real device model/DSM version if you tested on
-  hardware) - see [Known limitations](README.md#known-limitations) for why real-hardware
+  hardware) - see [Known limitations](docs/troubleshooting.md#known-limitations) for why real-hardware
   testing matters here more than usual: platform behavior has repeatedly turned out to
   differ from what seemed reasonable to assume.
 - CI (shellcheck, markdown/YAML linting, Semgrep) runs automatically on your PR.

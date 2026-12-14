@@ -3,7 +3,7 @@
 Full `airconnect.conf` option reference, `config.xml`/`config-cast.xml` details,
 upstream command-line arguments, and player-specific tuning. For the short version (how
 to reach these files at all), see
-[Editing files from your PC](../README.md#editing-files-from-your-pc) in the main README.
+[Editing files from your PC](shared-folder.md#editing-files-from-your-pc).
 
 ## airconnect.conf
 
@@ -64,7 +64,7 @@ For reference, here's what the package runs by default (Sonos-tuned defaults):
 
 Both processes run as the low-privilege `airconnect` user, not root.
 
-## config.xml / config-cast.xml
+## config.xml and config-cast.xml
 
 These are the upstream AirConnect binaries' own config files (`airupnp` and `aircast`
 respectively) - a different, more advanced mechanism than `airconnect.conf`, for options
@@ -77,7 +77,7 @@ them.
 (Both always reachable via SSH regardless of settings; also reachable over SMB at
 `/volume1/airconnect/config.xml` / `config-cast.xml` if you checked **"Enable
 shared-folder links"** - see
-[Editing files from your PC](../README.md#editing-files-from-your-pc).)
+[Editing files from your PC](shared-folder.md#editing-files-from-your-pc).)
 
 > If you want the device list in `config.xml` (rather than `airconnect.conf`'s built-in
 > filter) to decide which speakers `airupnp` picks up, disable the default filter first:
@@ -198,24 +198,28 @@ Missing a device that should be here? Open an
 
 ### Finding your speaker's model number
 
+<!-- prettier-ignore-start -->
+<!-- Python-Markdown needs four spaces to keep a code block inside a list item -->
 1. Install the Synology diagnostic tools via SSH as root: `synogear install` (see
-   [FAQ-synogear](https://github.com/SynoCommunity/spksrc/wiki/FAQ-synogear); also
-   installs several other useful busybox/Linux commands).
+    [FAQ-synogear](https://github.com/SynoCommunity/spksrc/wiki/FAQ-synogear); also
+    installs several other useful busybox/Linux commands).
 2. Capture the device's SSDP announcement (replace `en0` with your network interface;
-   wait a few seconds for devices to announce themselves):
+    wait a few seconds for devices to announce themselves):
 
-   ```bash
-   sudo tcpdump -vv -A -s 0 -i en0 host 239.255.255.250 and port 1900 | grep LOCATION
-   ```
+    ```bash
+    sudo tcpdump -vv -A -s 0 -i en0 host 239.255.255.250 and port 1900 | grep LOCATION
+    ```
 
 3. Take the IP from the `LOCATION` URL you captured, then fetch its device description
-   and grep for the model number:
+    and grep for the model number:
 
-   ```bash
-   curl http://192.168.1.122:1400/xml/device_description.xml | grep modelNumber
-   ```
+    ```bash
+    curl http://192.168.1.122:1400/xml/device_description.xml | grep modelNumber
+    ```
 
-   (`S12` in this example is a Sonos Play:1.)
+    (`S12` in this example is a Sonos Play:1.)
+
+<!-- prettier-ignore-end -->
 
 ## Player-specific hints and tips
 
@@ -245,7 +249,7 @@ hardware available to test the same level of master/slave detection done for Son
 ### Pioneer/Phorus/Play-Fi
 
 Some of these only support MP3 and need a modified `ProtocolInfo` to stream correctly.
-In your [config.xml](#configxml--config-castxml), change `<codec>flac</codec>` to
+In your [config.xml](#configxml-and-config-castxml), change `<codec>flac</codec>` to
 `<codec>mp3</codec>` and replace the `<mp3>...</mp3>` line with:
 
 ```xml

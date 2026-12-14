@@ -29,7 +29,7 @@ Please include:
 
 Only the [latest release](https://github.com/eizedev/AirConnect-Synology/releases/latest)
 is actively supported for the current DSM 7 package line. The legacy DSM 5/6 line
-(`src/dsm`, see [doc/ARCHITECTURES.md](doc/ARCHITECTURES.md#older-dsm-56-devices)) is
+(`src/dsm`, see [Architectures](https://airconnect-synology.eize.dev/architectures/#older-dsm-56-devices)) is
 frozen - it still receives packaging-level security fixes, just not upstream
 feature/version updates.
 

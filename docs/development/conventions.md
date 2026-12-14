@@ -30,7 +30,7 @@ most of the shared conventions were arrived at here first.
 ```text
 src/dsm7/          package sources: INFO, Makefile, scripts/, conf/, WIZARD_UIFILES/, icons
 tests/             validate_spk.sh, validate_elf.py, README.md explaining both
-doc/               ARCHITECTURES.md, BUILD.md, CONFIG.md, TROUBLESHOOTING.md
+docs/              the documentation website (Zensical), zensical.toml at the root
 upstream.json      the pinned upstream release
 CHANGELOG.md       packaging changes (upstream has its own)
 .github/workflows/ release, upstream check, linting, security scan, housekeeping
