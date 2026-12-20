@@ -27,6 +27,8 @@ logo = "assets/icon.png"
 favicon = "assets/icon.png"
 # Fonts come from the system; nothing is loaded from Google.
 font = false
+# The docs-site action copies the shared footer (with the link to eize.dev) in here.
+custom_dir = "overrides"
 features = [
   "content.action.edit",
   "content.code.copy",
