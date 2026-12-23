@@ -18,6 +18,8 @@ is left out of that text like any other subsection.
 
 ## [Unreleased]
 
+## [1.12.8-20261223] - 2026-12-23
+
 ### Changed
 
 - **The help link in Package Center now opens the new documentation website at
