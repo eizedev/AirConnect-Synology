@@ -1,15 +1,18 @@
 ---
 name: Upstream AirConnect version bump
 
-# Human-in-the-loop upstream update flow, three stages:
+# Human-in-the-loop upstream update flow, four stages:
 #   1. check-for-update: runs weekly, compares the pinned version in
 #      upstream.json against philippe44/AirConnect's latest release. If
 #      newer, computes the new checksum and opens a PR - never merges it.
-#   2. tag: runs when a PR that touched upstream.json is merged to master
+#   2. verify: runs when a PR that touched upstream.json is merged. Calls
+#      release.yml without a tag, so it builds and checks but publishes
+#      nothing.
+#   3. tag: runs when a PR that touched upstream.json is merged to master
 #      (by a human, reviewing and clicking merge on GitHub). Creates and
 #      pushes the next release tag - unless the merge left version and
 #      checksum unchanged, which only moves the pin.
-#   3. release: invokes release.yml directly as a reusable workflow (NOT by
+#   4. release: invokes release.yml directly as a reusable workflow (NOT by
 #      relying on the tag push above to trigger it) in the same run, so it
 #      builds, validates, and publishes. A tag pushed with the default
 #      GITHUB_TOKEN does not trigger other workflows' `on: push: tags` -
@@ -112,7 +115,8 @@ jobs:
               NOTICES="${NOTICES}- \`${NEW_VERSION}\` is the version already pinned, but the asset's checksum changed. Merging publishes a release with the same upstream version - check what upstream changed."$'\n'
             fi
           elif [ "$(printf '%s\n%s\n' "$CURRENT_VERSION" "$NEW_VERSION" | sort -V | tail -n 1)" != "$NEW_VERSION" ]; then
-            NOTICES="${NOTICES}- \`${NEW_VERSION}\` does not sort above the pinned \`${CURRENT_VERSION}\`. Package Center would not offer it as an update. Fix \`version\` before merging."$'\n'
+            RELEASE_ON_MERGE=false
+            NOTICES="${NOTICES}- \`${NEW_VERSION}\` does not sort above the pinned \`${CURRENT_VERSION}\`. Package Center would not offer it as an update, so merging it like this publishes nothing. Correct \`version\` in this PR to get a release."$'\n'
           fi
           if [ -n "$NOTICES" ]; then
             echo "::warning::Upstream release ${LATEST_TAG} needs a look, see the PR body."
@@ -141,6 +145,9 @@ jobs:
               echo "**This PR does not auto-merge.** Review the upstream changes below, merge"
               echo "manually when ready - merging will automatically tag and publish a new"
               echo "AirConnect-Synology release."
+              echo
+              echo "**CI does not start by itself on this PR.** Approve the workflow runs and wait"
+              echo "until they are green: they start the new programs."
             else
               echo "**This PR does not auto-merge.** Merging only updates the pin; no release is published."
             fi
@@ -174,7 +181,23 @@ jobs:
           commit-message: "chore(upstream): bump pinned AirConnect to ${{ steps.check.outputs.new_version }}"
           body-path: /tmp/pr_body.md
 
+  # Builds, validates and starts everything before the tag exists. A failure
+  # then leaves no tag and no CHANGELOG.md section for a release that was never
+  # published. What to do then: "When a release stops" in the packaging
+  # conventions of AirConnect-Synology.
+  verify:
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
+    uses: ./.github/workflows/release.yml
+    permissions:
+      contents: write
+      discussions: write
+      packages: write
+      deployments: write
+      statuses: write
+      actions: read
+
   tag:
+    needs: verify
     if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     permissions:
@@ -202,6 +225,16 @@ jobs:
           AFTER=$(git show "${MERGE_SHA}:upstream.json" | jq -c '{version, sha256}')
           if [ "$BEFORE" = "$AFTER" ]; then
             echo "::notice::upstream.json changed, but version and checksum did not ($AFTER) - no release."
+            exit 0
+          fi
+
+          # Going back to an older version takes a broken update out again.
+          # Package Center would not offer it as an update, so nothing is
+          # published.
+          OLD=$(echo "$BEFORE" | jq -r .version)
+          NEW=$(echo "$AFTER" | jq -r .version)
+          if [ "$OLD" != "$NEW" ] && [ "$(printf '%s\n%s\n' "$OLD" "$NEW" | sort -V | tail -n 1)" = "$OLD" ]; then
+            echo "::notice::upstream.json went back from ${OLD} to ${NEW} - no release."
             exit 0
           fi
 

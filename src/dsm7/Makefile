@@ -215,4 +215,4 @@ build-all: clean-dist
 
 .PHONY: shellcheck
 shellcheck:
-	shellcheck -s sh scripts/* build.sh info_changelog.sh WIZARD_UIFILES/*
+	shellcheck -s sh scripts/* build.sh fetch-upstream.sh info_changelog.sh WIZARD_UIFILES/*
