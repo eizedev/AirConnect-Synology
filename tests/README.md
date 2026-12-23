@@ -9,9 +9,31 @@ unzip step shipped in a release and nobody noticed until users reported it.
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `validate_elf.py`      | Corrupted/wrong-architecture binaries: ELF magic, machine type, static/dynamic, min-kernel note, glibc symbol versions                                                                 | Yes - a non-ELF file fails immediately                                            |
 | `validate_spk.sh`      | Malformed `.spk` structure, missing/invalid `INFO` fields, unsubstituted `#VERSION#`-style placeholders, missing/non-executable payload binaries or lifecycle scripts, corrupted icons | Yes, at the package-structure level (validate_elf.py catches the binary itself)   |
-| `qemu_smoke.sh`        | Binaries that can't actually execute on their target architecture/kernel                                                                                                               | planned, not yet written                                                          |
+| `start_binaries.sh`    | Programs that are valid files but die right after their start, or report another version than the package (x86_64 only)                                                                | Yes - a broken file does not start                                                |
+| `info_changelog.sh`    | A "What's New" text that leaves out upstream versions the package skipped                                                                                                              | n/a - different failure mode (it catches an incomplete text)                      |
 | `upgrade_state.sh`     | What an update does to an existing installation's settings, against a mocked `SYNOPKG_*` environment                                                                                   | n/a - different failure mode (it catches updates changing settings by themselves) |
 | `start_stop_status.sh` | What `status`/`stop`/`start` report and do when the config is missing, one binary died, or a foreign process has the same name                                                         | n/a - different failure mode (it catches Package Center showing the wrong state)  |
+
+## `start_binaries.sh`
+
+Starts `airupnp` and `aircast` from the built `x86_64` packages without a config, waits
+10 seconds, and checks that each is still running and reports the version from
+`upstream.json`. A program that crashes at start would otherwise reach users, as in
+[#106](https://github.com/eizedev/AirConnect-Synology/issues/106).
+
+CI runs on x86_64, so the ARM and PowerPC programs are not started; `validate_elf.py`
+is their only check. Playback needs a speaker and is not covered.
+
+```sh
+sh tests/start_binaries.sh 1.12.8 target/airupnp target/aircast
+```
+
+## `info_changelog.sh`
+
+Runs `src/dsm7/info_changelog.sh` with prepared changelogs and checks which upstream
+versions end up in the "What's New" text: every one since the previous package, each entry
+with its version, and only the bundled one when the previous version is unknown. Run it
+with `sh tests/info_changelog.sh`.
 
 ## `start_stop_status.sh`
 

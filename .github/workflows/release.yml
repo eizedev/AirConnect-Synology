@@ -160,6 +160,12 @@ jobs:
         id: validate_start_stop_status
         run: sh tests/start_stop_status.sh
 
+      # A package often skips upstream versions (1.12.5 to 1.12.8); the
+      # "What's New" text has to cover all of them.
+      - name: Check which upstream versions What's New lists
+        id: validate_info_changelog
+        run: sh tests/info_changelog.sh
+
       # No RELEASE_VERSION here on purpose: the Makefile reads the version
       # from upstream.json, the same field upstream-check.yml uses for the
       # release tag. Passing the tag instead would make the two disagree the
@@ -172,12 +178,15 @@ jobs:
         id: clean_target
         run: cd "${GITHUB_WORKSPACE}"/src/dsm7; make clean
 
-      - name: Validate created packages (structure + ELF)
+      - name: Validate created packages (structure, ELF, start)
         id: validate_created_packages
+        env:
+          UPSTREAM_VERSION: ${{ steps.upstream.outputs.version }}
         run: |
           ls -ltR "${GITHUB_WORKSPACE}"/src/dsm7/dist/
           FAIL=0
           COUNT=0
+          STARTED=0
           # Iterates over whatever build-all actually produced instead of a
           # second hand-maintained arch list - a stale copy here is exactly
           # what broke CI when armv6 was removed from the Makefile but this
@@ -197,6 +206,13 @@ jobs:
             tar -xf "$spk" -C "$workdir"
             tar -xzf "$workdir/package.tgz" -C "$workdir"
             python3 tests/validate_elf.py --arch "${arch}" "$workdir/airupnp" "$workdir/aircast" || FAIL=1
+            # The runner is x86_64, so these are the ones it can start.
+            case "$arch" in
+            x86_64 | x86_64-static)
+              STARTED=$((STARTED + 1))
+              sh tests/start_binaries.sh "$UPSTREAM_VERSION" "$workdir/airupnp" "$workdir/aircast" || FAIL=1
+              ;;
+            esac
             rm -rf "$workdir"
             echo "::endgroup::"
           done
@@ -207,6 +223,10 @@ jobs:
           echo "Validated ${COUNT} package(s), Makefile defines ${EXPECTED} architecture(s)."
           if [ "$COUNT" -ne "$EXPECTED" ]; then
             echo "::error::Built ${COUNT} .spk file(s) but the Makefile defines ${EXPECTED} architectures - build-all likely skipped one."
+            FAIL=1
+          fi
+          if [ "$STARTED" -eq 0 ]; then
+            echo "::error::No x86_64 package was started - was the architecture renamed?"
             FAIL=1
           fi
           exit "$FAIL"

@@ -22,12 +22,17 @@ is left out of that text like any other subsection.
 
 - **The help link in Package Center now opens the new documentation website at
   airconnect-synology.eize.dev.**
+- **"What's New" now lists the AirConnect changes of every version since the previous
+  package.** It showed only the bundled version's own entries, so an update from 1.12.5 to
+  1.12.8 would have left out 1.12.6 and 1.12.7.
 
 ### Internal
 
 - The documentation moved from the README and `doc/` to a website built with Zensical
   from `docs/` and published on GitHub Pages; the README is now a short introduction with
   a quick start. The Jekyll page built from the README (`_config.yml`) is gone.
+- CI starts `airupnp` and `aircast` from the `x86_64` packages and stops the release when
+  one does not stay up or reports another version than the package.
 
 ## [1.12.5-20261213] - 2026-12-13
 
