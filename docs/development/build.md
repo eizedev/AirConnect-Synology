@@ -10,7 +10,7 @@ you're changing the packaging scripts themselves.
 
 - `make`
 - `shellcheck`
-- `jq`, for reading the pinned release out of `upstream.json` in step 1
+- `curl`, `jq` and `unzip`, for downloading the pinned release in step 1
 - a clone of this repository
 
 ## 1. Download the pinned AirConnect binaries
@@ -20,17 +20,11 @@ Which upstream release this package wraps is pinned in
 is the version the package is named after, and `sha256` is the checksum CI verifies the
 download against. The build reads that file, so there is nothing to set.
 
-Grab that release from
-[philippe44/AirConnect releases](https://github.com/philippe44/AirConnect/releases) and
-extract it into `src/dsm7/bin`:
+`fetch-upstream.sh` downloads that release, checks it against the checksum and unpacks it
+into `src/dsm7/bin`:
 
 ```bash
-TAG=$(jq -r .tag upstream.json)
-ASSET=$(jq -r .asset upstream.json)
-wget "https://github.com/philippe44/AirConnect/releases/download/${TAG}/${ASSET}" -O src/dsm7/bin/AirConnect.zip
-cd src/dsm7/bin
-unzip AirConnect.zip
-cd ../../..
+src/dsm7/fetch-upstream.sh
 ```
 
 To package an upstream release that is not pinned, put its binaries in `src/dsm7/bin`

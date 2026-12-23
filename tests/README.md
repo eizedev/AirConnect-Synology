@@ -27,6 +27,8 @@ covered: the ARM, PowerPC and dynamic `x86` builds, the options `start-stop-stat
 and playback, which needs a speaker.
 
 ```sh
+src/dsm7/fetch-upstream.sh
+chmod +x src/dsm7/bin/*-linux-x86_64
 VERSION=$(jq -r .version upstream.json)
 sh tests/start_binaries.sh "$VERSION" src/dsm7/bin/airupnp-linux-x86_64 src/dsm7/bin/aircast-linux-x86_64
 ```

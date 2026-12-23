@@ -182,7 +182,8 @@ jobs:
 
   # Builds, validates and starts everything before the tag exists. A failure
   # then leaves no tag and no CHANGELOG.md section for a release that was never
-  # published. To release after a fix, tag by hand.
+  # published. What to do then: "When a release stops" in the packaging
+  # conventions of AirConnect-Synology.
   verify:
     if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
     uses: ./.github/workflows/release.yml
@@ -223,6 +224,15 @@ jobs:
           AFTER=$(git show "${MERGE_SHA}:upstream.json" | jq -c '{version, sha256}')
           if [ "$BEFORE" = "$AFTER" ]; then
             echo "::notice::upstream.json changed, but version and checksum did not ($AFTER) - no release."
+            exit 0
+          fi
+
+          # Going back to an older version takes a broken update out again. It
+          # was released before, so there is nothing to publish.
+          OLD=$(echo "$BEFORE" | jq -r .version)
+          NEW=$(echo "$AFTER" | jq -r .version)
+          if [ "$OLD" != "$NEW" ] && [ "$(printf '%s\n%s\n' "$OLD" "$NEW" | sort -V | tail -n 1)" = "$OLD" ]; then
+            echo "::notice::upstream.json went back from ${OLD} to ${NEW} - no release."
             exit 0
           fi
 

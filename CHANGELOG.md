@@ -22,9 +22,9 @@ is left out of that text like any other subsection.
 
 - **The help link in Package Center now opens the new documentation website at
   airconnect-synology.eize.dev.**
-- **"What's New" now lists the AirConnect changes of every version since the previous
-  package.** It showed only the bundled version's own entries, so an update from 1.12.5 to
-  1.12.8 would have left out 1.12.6 and 1.12.7.
+- **"What's New" now lists the AirConnect changes of every version since the last
+  different one a package bundled.** It showed only the bundled version's own entries, so
+  an update from 1.12.5 to 1.12.8 would have left out 1.12.6 and 1.12.7.
 
 ### Internal
 
@@ -33,8 +33,9 @@ is left out of that text like any other subsection.
   a quick start. The Jekyll page built from the README (`_config.yml`) is gone.
 - CI starts `airupnp` and `aircast` (x86 builds) and stops the release when one does not
   stay up or reports another version than the package. After an update pull request is
-  merged, all checks run before the release is tagged. Both this and the "What's New"
-  change are shared with SpotConnect-Synology.
+  merged, all checks run before the release is tagged. Both programs that CI starts and
+  those it packages come from the new `fetch-upstream.sh`, which checks the download first.
+  These changes and the "What's New" one are shared with SpotConnect-Synology.
 
 ## [1.12.5-20261213] - 2026-12-13
 

@@ -111,8 +111,10 @@ upstream_items() {
             if (cur != ver) several = 1
         }
         END {
-            if (prev != "" && !found)
-                print "warning: " prev " is not below " ver " in " FILENAME ", listing only " ver > "/dev/stderr"
+            if (cur == "")
+                print "warning: upstream lists no changes for " ver > "/dev/stderr"
+            else if (prev != "" && !found)
+                print "warning: upstream does not list " prev " below " ver ", showing only " ver > "/dev/stderr"
             for (i = 1; i <= n; i++) {
                 if (!found && from[i] != ver) break
                 print (found && several ? from[i] ": " : "") text[i]
