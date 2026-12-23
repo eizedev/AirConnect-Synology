@@ -12,10 +12,10 @@
 #      "Known issues" are used - anything else (Internal, notes for
 #      maintainers, ...) means nothing to someone updating in Package
 #      Center, and an allowlist keeps new kinds of subsection out by default.
-#   2. upstream's CHANGELOG: the entries of every version since the one the
-#      previous package bundled, since a package often skips some (1.12.5 to
-#      1.12.8). The packaging CHANGELOG.md says which one that was. Format is
-#      a version on its own line, then " - entry" lines.
+#   2. upstream's CHANGELOG: the entries of every version since the last
+#      different one a package bundled, since a package often skips some
+#      (1.12.5 to 1.12.8). The packaging CHANGELOG.md says which one that was.
+#      Format is a version on its own line, then " - entry" lines.
 # Links to both full changelogs are always appended. Anything that can't be
 # found is left out rather than failing the build - the links alone are
 # still a useful answer.
@@ -81,13 +81,12 @@ pkg_items() {
 }
 
 # The upstream version of the newest release that bundled another one than
-# this package does. Headings are "## [<upstream version>-<build date>]"; a
-# pre-release has a suffix after the date and does not count, because package
-# sources never offered it.
+# this package does. Headings are "## [<upstream version>-<build date>]". A
+# pre-release does not count, because package sources never offered it.
 previous_upstream_version() {
     [ -f "$PKG_CHANGELOG" ] || return 0
     awk -v ver="$UPSTREAM_VERSION" '
-        /^## \[[0-9.]+-[0-9]+\]/ {
+        /^## \[[0-9.]+-[0-9]/ && !/-(pre|rc|beta|alpha)[^]]*\]/ {
             v = $2; sub(/^\[/, "", v); sub(/-.*/, "", v)
             if (v != ver) { print v; exit }
         }
@@ -112,6 +111,8 @@ upstream_items() {
             if (cur != ver) several = 1
         }
         END {
+            if (prev != "" && !found)
+                print "warning: " prev " is not below " ver " in " FILENAME ", listing only " ver > "/dev/stderr"
             for (i = 1; i <= n; i++) {
                 if (!found && from[i] != ver) break
                 print (found && several ? from[i] ": " : "") text[i]

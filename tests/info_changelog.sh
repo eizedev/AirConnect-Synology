@@ -66,6 +66,8 @@ check "a second package of the same version lists the same" "$ALL" \
     "$(upstream_lines 2.0.4 2.0.4-20260302 2.0.4-20260301 2.0.1-20260101)"
 check "a pre-release does not count as the previous package" "$ALL" \
     "$(upstream_lines 2.0.4 2.0.4-20260301 2.0.3-20260201-pre 2.0.1-20260101)"
+check "a second release of the same day counts" "2.0.4: fourth|2.0.3: third a|2.0.3: third b|" \
+    "$(upstream_lines 2.0.4 2.0.4-20260301 2.0.2-20260201-2 2.0.1-20260101)"
 check "without a skipped version the entries stand alone" "third a|third b|" \
     "$(upstream_lines 2.0.3 2.0.3-20260301 2.0.2-20260101)"
 check "a previous version upstream does not list means only the bundled one" "fourth|" \

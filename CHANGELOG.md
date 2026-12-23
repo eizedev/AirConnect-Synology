@@ -31,8 +31,10 @@ is left out of that text like any other subsection.
 - The documentation moved from the README and `doc/` to a website built with Zensical
   from `docs/` and published on GitHub Pages; the README is now a short introduction with
   a quick start. The Jekyll page built from the README (`_config.yml`) is gone.
-- CI starts `airupnp` and `aircast` from the `x86_64` packages and stops the release when
-  one does not stay up or reports another version than the package.
+- CI starts `airupnp` and `aircast` (x86 builds) and stops the release when one does not
+  stay up or reports another version than the package. After an update pull request is
+  merged, all checks run before the release is tagged. Both this and the "What's New"
+  change are shared with SpotConnect-Synology.
 
 ## [1.12.5-20261213] - 2026-12-13
 

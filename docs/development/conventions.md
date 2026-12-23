@@ -121,8 +121,8 @@ were set up years ago.
 - The first sentence of each entry in the newest release section becomes the "What's New"
   text Package Center shows for an update, so entries lead with what changes for the
   person installing the package. `src/dsm7/info_changelog.sh` generates that text from
-  `CHANGELOG.md` and upstream's `CHANGELOG`, where it takes every version since the one
-  the previous package bundled. **That script is meant to be a
+  `CHANGELOG.md` and upstream's `CHANGELOG`, where it takes every version since the last
+  different one a package bundled. **That script is meant to be a
   byte-identical copy in both repositories** - everything project-specific is passed to
   it as an argument. Change it in one place, then copy it over.
 - Entries link the issue or discussion a change came from, so a report stays findable
@@ -138,10 +138,11 @@ were set up years ago.
 - `tests/validate_spk.sh` checks a built `.spk` (structure, mandatory `INFO` fields, no
   leftover placeholders, payload and lifecycle scripts, icons). `tests/validate_elf.py`
   checks that each bundled binary is actually built for the architecture the package
-  claims. `tests/start_binaries.sh` starts the x86_64 ones and checks that they stay up.
+  claims. `tests/start_binaries.sh` starts the x86 builds and checks that they stay up.
 - CI on every push and pull request: build and validate all architectures, super-linter,
   and a tokenless Semgrep scan. Weekly, an upstream check opens a version-bump pull
-  request when a new upstream release appears; merging it tags and publishes.
+  request when a new upstream release appears; merging it runs all checks again, then tags
+  and publishes.
 - Third-party GitHub Actions are pinned to a commit SHA, with a Dependabot cooldown
   before adopting a newly published version.
 

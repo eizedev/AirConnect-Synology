@@ -25,7 +25,37 @@ permissions:
   discussions: write
 
 jobs:
+  # Runs upstream's programs, so it gets a read-only token and no stored
+  # credentials, and shares nothing with the job that builds and publishes.
+  start:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release_tag }}
+          persist-credentials: false
+
+      - name: Start the pinned programs
+        run: |
+          VERSION=$(jq -r .version upstream.json)
+          curl -fsSL -o /tmp/upstream.zip \
+            "https://github.com/philippe44/AirConnect/releases/download/$(jq -r .tag upstream.json)/$(jq -r .asset upstream.json)"
+          echo "$(jq -r .sha256 upstream.json)  /tmp/upstream.zip" | sha256sum -c -
+          # The builds an x86_64 runner can start without extra libraries.
+          set --
+          for app in airupnp aircast; do
+            for arch in x86_64 x86_64-static x86-static; do
+              set -- "$@" "/tmp/upstream/${app}-linux-${arch}"
+            done
+          done
+          unzip -q /tmp/upstream.zip -d /tmp/upstream
+          chmod +x "$@"
+          sh tests/start_binaries.sh "$VERSION" "$@"
+
   build:
+    needs: start
     runs-on: ubuntu-latest
     permissions:
       packages: write
@@ -178,15 +208,12 @@ jobs:
         id: clean_target
         run: cd "${GITHUB_WORKSPACE}"/src/dsm7; make clean
 
-      - name: Validate created packages (structure, ELF, start)
+      - name: Validate created packages (structure + ELF)
         id: validate_created_packages
-        env:
-          UPSTREAM_VERSION: ${{ steps.upstream.outputs.version }}
         run: |
           ls -ltR "${GITHUB_WORKSPACE}"/src/dsm7/dist/
           FAIL=0
           COUNT=0
-          STARTED=0
           # Iterates over whatever build-all actually produced instead of a
           # second hand-maintained arch list - a stale copy here is exactly
           # what broke CI when armv6 was removed from the Makefile but this
@@ -206,13 +233,6 @@ jobs:
             tar -xf "$spk" -C "$workdir"
             tar -xzf "$workdir/package.tgz" -C "$workdir"
             python3 tests/validate_elf.py --arch "${arch}" "$workdir/airupnp" "$workdir/aircast" || FAIL=1
-            # The runner is x86_64, so these are the ones it can start.
-            case "$arch" in
-            x86_64 | x86_64-static)
-              STARTED=$((STARTED + 1))
-              sh tests/start_binaries.sh "$UPSTREAM_VERSION" "$workdir/airupnp" "$workdir/aircast" || FAIL=1
-              ;;
-            esac
             rm -rf "$workdir"
             echo "::endgroup::"
           done
@@ -223,10 +243,6 @@ jobs:
           echo "Validated ${COUNT} package(s), Makefile defines ${EXPECTED} architecture(s)."
           if [ "$COUNT" -ne "$EXPECTED" ]; then
             echo "::error::Built ${COUNT} .spk file(s) but the Makefile defines ${EXPECTED} architectures - build-all likely skipped one."
-            FAIL=1
-          fi
-          if [ "$STARTED" -eq 0 ]; then
-            echo "::error::No x86_64 package was started - was the architecture renamed?"
             FAIL=1
           fi
           exit "$FAIL"
@@ -258,7 +274,9 @@ jobs:
         id: upload_releases
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: releases
+          # upstream-check.yml runs this workflow twice in one run, and an
+          # artifact name can only be used once per run.
+          name: releases${{ inputs.release_tag && '-release' || '' }}
           path: src/dsm7/dist/
           if-no-files-found: error
           retention-days: 7

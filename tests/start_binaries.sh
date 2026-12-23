@@ -1,13 +1,15 @@
 #!/bin/sh
-# Start the packaged programs for real and check that they stay up and are
-# the version the package claims. The other checks only read the files, so a
+# Start upstream's programs for real and check that they stay up and are the
+# version the package claims. The other checks only read the files, so a
 # program that is valid but dies right after its start would pass them.
 #
 # Runs only programs built for the machine it is started on. In CI that is
 # x86_64. It needs no speaker: with none in the network the programs just
-# keep searching.
+# keep searching. The options are the bare minimum, not the ones
+# start-stop-status passes.
 #
 # Usage: tests/start_binaries.sh <upstream version> <binary> [<binary> ...]
+#        A binary is named as upstream does: <program>-linux-<arch>
 #        START_SECONDS=<n> sets how long each must stay up (default 10)
 # Exit status: 0 if every program starts, stays up and reports the version.
 
@@ -35,6 +37,7 @@ trap 'stop_program; rm -rf "$WORK"' EXIT
 
 for binary in "$@"; do
     name=$(basename "$binary")
+    name=${name%%-*}
     log="$WORK/$name.log"
 
     # -Z: do not read commands from stdin. -x names a config that does not
