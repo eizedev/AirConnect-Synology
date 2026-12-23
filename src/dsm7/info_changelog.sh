@@ -12,8 +12,10 @@
 #      "Known issues" are used - anything else (Internal, notes for
 #      maintainers, ...) means nothing to someone updating in Package
 #      Center, and an allowlist keeps new kinds of subsection out by default.
-#   2. upstream's CHANGELOG: the entries for the bundled version. Format is
-#      a version on its own line, then " - entry" lines.
+#   2. upstream's CHANGELOG: the entries of every version since the last
+#      different one a package bundled, since a package often skips some
+#      (1.12.5 to 1.12.8). The packaging CHANGELOG.md says which one that was.
+#      Format is a version on its own line, then " - entry" lines.
 # Links to both full changelogs are always appended. Anything that can't be
 # found is left out rather than failing the build - the links alone are
 # still a useful answer.
@@ -78,12 +80,46 @@ pkg_items() {
             -e 's/^(([^.]|\.[^ ])*\.)( .*)?$/\1/'
 }
 
+# The upstream version of the newest release that bundled another one than
+# this package does. Headings are "## [<upstream version>-<build date>]". A
+# pre-release does not count, because package sources never offered it.
+previous_upstream_version() {
+    [ -f "$PKG_CHANGELOG" ] || return 0
+    awk -v ver="$UPSTREAM_VERSION" '
+        /^## \[[0-9.]+-[0-9]/ && !/-(pre|rc|beta|alpha)[^]]*\]/ {
+            v = $2; sub(/^\[/, "", v); sub(/-.*/, "", v)
+            if (v != ver) { print v; exit }
+        }
+    ' "$PKG_CHANGELOG"
+}
+
+# Upstream's list is newest first. Without a previous version further down in
+# it there is no telling where to stop, so only the bundled version is listed.
+# With several versions, each entry names the one it came with.
 upstream_items() {
     [ -f "$UPSTREAM_CHANGELOG" ] || return 0
-    awk -v ver="$UPSTREAM_VERSION" '
+    awk -v ver="$UPSTREAM_VERSION" -v prev="$(previous_upstream_version)" '
         { sub(/\r$/, "") }
-        /^[0-9]/ { insec = ($1 == ver); next }
-        insec && /^[ \t]*- / { sub(/^[ \t]*- /, ""); print }
+        /^[0-9]/ {
+            if (cur != "" && $1 == prev) { found = 1; exit }
+            if ($1 == ver || cur != "") cur = $1
+            next
+        }
+        cur != "" && /^[ \t]*- / {
+            sub(/^[ \t]*- /, "")
+            n++; from[n] = cur; text[n] = $0
+            if (cur != ver) several = 1
+        }
+        END {
+            if (cur == "")
+                print "warning: upstream lists no changes for " ver > "/dev/stderr"
+            else if (prev != "" && !found)
+                print "warning: upstream does not list " prev " below " ver ", showing only " ver > "/dev/stderr"
+            for (i = 1; i <= n; i++) {
+                if (!found && from[i] != ver) break
+                print (found && several ? from[i] ": " : "") text[i]
+            }
+        }
     ' "$UPSTREAM_CHANGELOG"
 }
 

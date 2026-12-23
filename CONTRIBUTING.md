@@ -14,8 +14,7 @@ packaging scripts (`scripts/`), the install/upgrade/uninstall wizards
 ## Building and testing locally
 
 See [Building from source](docs/development/build.md) for the build steps, and [tests/README.md](tests/README.md)
-for what the automated checks (`validate_spk.sh`, `validate_elf.py`) actually verify and
-why each one exists.
+for what the automated checks actually verify and why each one exists.
 
 [Packaging conventions](docs/development/conventions.md) describes how this repository is laid out and
 why - versioning, upstream pinning, changelog structure, the checks - and which of that

@@ -29,7 +29,7 @@ most of the shared conventions were arrived at here first.
 
 ```text
 src/dsm7/          package sources: INFO, Makefile, scripts/, conf/, WIZARD_UIFILES/, icons
-tests/             validate_spk.sh, validate_elf.py, README.md explaining both
+tests/             the automated checks, README.md explaining each
 docs/              the documentation website (Zensical), zensical.toml at the root
 upstream.json      the pinned upstream release
 CHANGELOG.md       packaging changes (upstream has its own)
@@ -104,12 +104,29 @@ were set up years ago.
 - A tag ending in `-pre`, `-rc*`, `-beta*` or `-alpha*` is published as a GitHub
   pre-release. Release badges, `/releases/latest` and package-source feeds skip those.
 - Releases ship every architecture as a separate `.spk` plus a `SHA256SUMS` file.
-- Upstream is pinned in `upstream.json` (version, tag, asset name, SHA256). The release
-  workflow re-downloads the asset and refuses to build if the checksum does not match.
+- Upstream is pinned in `upstream.json` (version, tag, asset name, SHA256).
+  `src/dsm7/fetch-upstream.sh` downloads the asset, for CI and for a local build, and
+  refuses to unpack it if the checksum does not match. It is a byte-identical copy in both
+  repositories.
 - The upstream check takes `version` from the asset name, not from the tag, because
   upstream tags do not always match their contents. When tag and asset disagree, or the
   new version does not sort above the pinned one, the bump pull request opens with a
   warning instead of proposing a version Package Center would not offer as an update.
+
+#### When a release stops
+
+Merging an update pull request builds and checks everything before it tags. If a check
+fails there, nothing is published and `CHANGELOG.md` stays as it was, but the new pin is
+already on the default branch.
+
+- A failed download or another passing problem: re-run the failed jobs of that run.
+- A fault in upstream's release: revert the pull request. Going back to an older version
+  publishes nothing. The weekly check offers the update again; leave that pull request open
+  until upstream has a newer release.
+- A fault in this repository: fix it in a pull request that leaves `upstream.json` alone. In
+  the same pull request, add the heading `## [<version>-<date>] - <YYYY-MM-DD>` below
+  `## [Unreleased]`, which stays, empty. Then push the tag `<version>-<date>` on the merge
+  commit. The tag starts the release.
 
 ### Traceability
 
@@ -121,7 +138,8 @@ were set up years ago.
 - The first sentence of each entry in the newest release section becomes the "What's New"
   text Package Center shows for an update, so entries lead with what changes for the
   person installing the package. `src/dsm7/info_changelog.sh` generates that text from
-  `CHANGELOG.md` and upstream's `CHANGELOG`. **That script is meant to be a
+  `CHANGELOG.md` and upstream's `CHANGELOG`, where it takes every version since the last
+  different one a package bundled. **That script is meant to be a
   byte-identical copy in both repositories** - everything project-specific is passed to
   it as an argument. Change it in one place, then copy it over.
 - Entries link the issue or discussion a change came from, so a report stays findable
@@ -137,10 +155,11 @@ were set up years ago.
 - `tests/validate_spk.sh` checks a built `.spk` (structure, mandatory `INFO` fields, no
   leftover placeholders, payload and lifecycle scripts, icons). `tests/validate_elf.py`
   checks that each bundled binary is actually built for the architecture the package
-  claims.
+  claims. `tests/start_binaries.sh` starts the x86 builds and checks that they stay up.
 - CI on every push and pull request: build and validate all architectures, super-linter,
   and a tokenless Semgrep scan. Weekly, an upstream check opens a version-bump pull
-  request when a new upstream release appears; merging it tags and publishes.
+  request when a new upstream release appears; merging it runs all checks again, then tags
+  and publishes.
 - Third-party GitHub Actions are pinned to a commit SHA, with a Dependabot cooldown
   before adopting a newly published version.
 
