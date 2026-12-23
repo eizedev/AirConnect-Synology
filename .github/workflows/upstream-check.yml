@@ -115,7 +115,8 @@ jobs:
               NOTICES="${NOTICES}- \`${NEW_VERSION}\` is the version already pinned, but the asset's checksum changed. Merging publishes a release with the same upstream version - check what upstream changed."$'\n'
             fi
           elif [ "$(printf '%s\n%s\n' "$CURRENT_VERSION" "$NEW_VERSION" | sort -V | tail -n 1)" != "$NEW_VERSION" ]; then
-            NOTICES="${NOTICES}- \`${NEW_VERSION}\` does not sort above the pinned \`${CURRENT_VERSION}\`. Package Center would not offer it as an update. Fix \`version\` before merging."$'\n'
+            RELEASE_ON_MERGE=false
+            NOTICES="${NOTICES}- \`${NEW_VERSION}\` does not sort above the pinned \`${CURRENT_VERSION}\`. Package Center would not offer it as an update, so merging it like this publishes nothing. Correct \`version\` in this PR to get a release."$'\n'
           fi
           if [ -n "$NOTICES" ]; then
             echo "::warning::Upstream release ${LATEST_TAG} needs a look, see the PR body."
@@ -227,8 +228,9 @@ jobs:
             exit 0
           fi
 
-          # Going back to an older version takes a broken update out again. It
-          # was released before, so there is nothing to publish.
+          # Going back to an older version takes a broken update out again.
+          # Package Center would not offer it as an update, so nothing is
+          # published.
           OLD=$(echo "$BEFORE" | jq -r .version)
           NEW=$(echo "$AFTER" | jq -r .version)
           if [ "$OLD" != "$NEW" ] && [ "$(printf '%s\n%s\n' "$OLD" "$NEW" | sort -V | tail -n 1)" = "$OLD" ]; then

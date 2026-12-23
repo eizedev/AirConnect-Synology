@@ -22,9 +22,9 @@ is left out of that text like any other subsection.
 
 - **The help link in Package Center now opens the new documentation website at
   airconnect-synology.eize.dev.**
-- **"What's New" now lists the AirConnect changes of every version since the last
-  different one a package bundled.** It showed only the bundled version's own entries, so
-  an update from 1.12.5 to 1.12.8 would have left out 1.12.6 and 1.12.7.
+- **"What's New" now also lists the changes of AirConnect versions that were skipped between
+  two packages.** It showed only the bundled version's own entries, so an update from 1.12.5
+  to 1.12.8 would have left out 1.12.6 and 1.12.7.
 
 ### Internal
 

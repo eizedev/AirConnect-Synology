@@ -123,9 +123,10 @@ already on the default branch.
 - A fault in upstream's release: revert the pull request. Going back to an older version
   publishes nothing. The weekly check offers the update again; leave that pull request open
   until upstream has a newer release.
-- A fault in this repository: fix it in a pull request. Move `[Unreleased]` into a section
-  `## [<version>-<date>] - <YYYY-MM-DD>` there, then push the tag `<version>-<date>` on the
-  merge commit. The tag starts the release.
+- A fault in this repository: fix it in a pull request that leaves `upstream.json` alone. In
+  the same pull request, add the heading `## [<version>-<date>] - <YYYY-MM-DD>` below
+  `## [Unreleased]`, which stays, empty. Then push the tag `<version>-<date>` on the merge
+  commit. The tag starts the release.
 
 ### Traceability
 

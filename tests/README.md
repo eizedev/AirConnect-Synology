@@ -36,8 +36,8 @@ sh tests/start_binaries.sh "$VERSION" src/dsm7/bin/airupnp-linux-x86_64 src/dsm7
 ## `info_changelog.sh`
 
 Runs `src/dsm7/info_changelog.sh` with prepared changelogs and checks which upstream
-versions end up in the "What's New" text: every one since the previous package, each entry
-with its version, and only the bundled one when the previous version is unknown. Run it
+versions end up in the "What's New" text: every one since the last
+different version a package bundled, each entry with its version, and only the bundled one when the previous version is unknown. Run it
 with `sh tests/info_changelog.sh`.
 
 ## `start_stop_status.sh`
