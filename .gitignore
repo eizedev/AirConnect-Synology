@@ -15,4 +15,5 @@ AGENTS.md
 
 # Documentation website: the design is copied in by the build, the site is built output
 docs/assets/site.css
+docs/assets/image-zoom.js
 site/

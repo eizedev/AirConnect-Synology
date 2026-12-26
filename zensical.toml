@@ -8,6 +8,7 @@ edit_uri = "edit/master/docs/"
 copyright = "MIT licensed · AirConnect by philippe44 · Not affiliated with Apple, Google, Sonos or Synology"
 # airconnect.css: the package icon in the hero until eizedev/brand has an AirConnect icon.svg
 extra_css = ["assets/site.css", "assets/airconnect.css"]
+extra_javascript = ["assets/image-zoom.js"]
 nav = [
   { "Overview" = "index.md" },
   { "Installation" = "installation.md" },
