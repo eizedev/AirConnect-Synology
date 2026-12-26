@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
       # the shared design and the pinned Zensical version (eizedev/brand, docs-site/)
-      - uses: eizedev/brand/docs-site@ae6d0e280d55fa03b45730217870275ab27d3fd5 # v1.2.0
+      - uses: eizedev/brand/docs-site@9ed6cf52f6f822a7d12b2862dcde0902696b666f # v1.3.0
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
