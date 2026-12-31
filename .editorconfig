@@ -1,0 +1,23 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.md]
+# Two trailing spaces are a line break in Markdown
+trim_trailing_whitespace = false
+# Code blocks may show tabs
+indent_style = unset
+
+# The files of the package and the licence stay as they are
+[{LICENSE,src/{dsm,dsm7}/**}]
+trim_trailing_whitespace = unset
+insert_final_newline = unset
+indent_style = unset
+
+[Makefile]
+indent_style = tab
